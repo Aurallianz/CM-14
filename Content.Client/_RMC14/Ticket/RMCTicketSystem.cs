@@ -33,6 +33,7 @@ public sealed class RMCTicketSystem : SharedRMCTicketSystem
 
     private void OpenWindow()
     {
+        // just UI handling
         if (_ticketWindow != null)
         {
             if (_ticketWindow.PoppedOut)
@@ -79,6 +80,21 @@ public sealed class RMCTicketSystem : SharedRMCTicketSystem
         {
             CreateMessage(_ticketWindow.SendMessageBox.Text);
         };
+        //
+
+        // Handling of Forms
+
+        _ticketWindow.a.OnPressed += _ =>
+        {
+
+        };
+
+        _ticketWindow.b.OnPressed += _ =>
+        {
+
+        };
+
+        _ticketWindow
     }
 
     private void ReceiveRemoteMessage(/*RMCTicketMessageShared message*/ string message)

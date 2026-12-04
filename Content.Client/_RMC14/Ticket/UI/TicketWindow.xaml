@@ -37,11 +37,11 @@
                 </PanelContainer>
 
                 <BoxContainer HorizontalExpand="True">
-                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="True">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="False">
                         <OutputPanel Name="TextOutput" VerticalExpand="true" Access="Public"/>
                         <LineEdit Name="SendMessageBox" Access="Public" PlaceHolder="Type Message..." />
                     </BoxContainer>
-                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="False">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="True">
                         <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True"
                                       HorizontalAlignment="Center">
                             <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="True"
