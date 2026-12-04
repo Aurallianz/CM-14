@@ -13,7 +13,15 @@ namespace Content.Client._RMC14.UserInterface;
 [Virtual]
 public partial class RMCPopOutWindow : DefaultWindow
 {
+    public const string StyleClassWindowPopoutButton = "windowPopoutButton";
+
     public bool PoppedOut { get; private set; }
+
+    /// <summary>The window's title bar panel.</summary>
+    public PanelContainer HeaderPanel => WindowHeader;
+
+    /// <summary>The control that wraps the window's contents.</summary>
+    public Control ContentsPanel => ContentsContainer;
     protected virtual Control Control { get; } = default!;
 
     public event Action? OnFinalClose;

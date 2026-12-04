@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._RMC14.UserInterface;
 using Content.Client.Resources;
 using Content.Client.UserInterface.Controls;
 using Robust.Client.Graphics;
@@ -249,7 +250,7 @@ namespace Content.Client.Stylesheets
                 //RMC14
                 // Window close button base texture.
                 new StyleRule(
-                    new SelectorElement(typeof(TextureButton), new[] {DefaultWindow.StyleClassWindowPopoutButton}, null,
+                    new SelectorElement(typeof(TextureButton), new[] {RMCPopOutWindow.StyleClassWindowPopoutButton}, null,
                         null),
                     new[]
                     {
@@ -258,7 +259,7 @@ namespace Content.Client.Stylesheets
                     }),
                 // Window close button hover.
                 new StyleRule(
-                    new SelectorElement(typeof(TextureButton), new[] {DefaultWindow.StyleClassWindowPopoutButton}, null,
+                    new SelectorElement(typeof(TextureButton), new[] {RMCPopOutWindow.StyleClassWindowPopoutButton}, null,
                         new[] {TextureButton.StylePseudoClassHover}),
                     new[]
                     {
@@ -266,7 +267,7 @@ namespace Content.Client.Stylesheets
                     }),
                 // Window close button pressed.
                 new StyleRule(
-                    new SelectorElement(typeof(TextureButton), new[] {DefaultWindow.StyleClassWindowPopoutButton}, null,
+                    new SelectorElement(typeof(TextureButton), new[] {RMCPopOutWindow.StyleClassWindowPopoutButton}, null,
                         new[] {TextureButton.StylePseudoClassPressed}),
                     new[]
                     {

@@ -69,9 +69,9 @@ public sealed class RMCTicketSystem : SharedRMCTicketSystem
             _ticketWindow.Close();
         };
 
-        _ticketWindow.ContentsContainer.Margin = new Thickness(0);
-        _ticketWindow.WindowHeader.Visible = false;
-        _ticketWindow.WindowHeader.Height = 38;
+        _ticketWindow.ContentsPanel.Margin = new Thickness(0);
+        _ticketWindow.HeaderPanel.Visible = false;
+        _ticketWindow.HeaderPanel.SetHeight = 38;
 
         // only use _ticketWindow.Contents ->
 
