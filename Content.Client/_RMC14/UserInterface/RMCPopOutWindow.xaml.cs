@@ -13,6 +13,7 @@ namespace Content.Client._RMC14.UserInterface;
 [Virtual]
 public partial class RMCPopOutWindow : DefaultWindow
 {
+    public bool PoppedOut { get; private set; }
     protected virtual Control Control { get; } = default!;
 
     public event Action? OnFinalClose;
@@ -38,28 +39,7 @@ public partial class RMCPopOutWindow : DefaultWindow
         button.SetPositionInParent(header.ChildCount - 2);
         button.OnPressed += _ =>
         {
-            OnClose -= FinalClose;
-
-            _popOutWindow = new OSWindow
-            {
-                Title = Title ?? string.Empty,
-                SetWidth = PixelWidth,
-                SetHeight = PixelHeight,
-            };
-
-            Control.Orphan();
-            Close();
-
-            _popOutWindow.Closed += () => OnFinalClose?.Invoke();
-
-            var panel = new PanelContainer();
-            panel.PanelOverride = new StyleBoxFlat(Color.FromHex("#25252A"));
-            panel.AddChild(Control);
-
-            _popOutWindow.AddChild(panel);
-            _popOutWindow.Show();
-
-            OnPopout?.Invoke();
+            PopOut();
         };
     }
 
@@ -71,5 +51,36 @@ public partial class RMCPopOutWindow : DefaultWindow
     public void DisposePopOut()
     {
         _popOutWindow?.Close();
+    }
+
+    public void PopOut()
+    {
+        PoppedOut = true;
+        OnClose -= FinalClose;
+
+        _popOutWindow = new OSWindow
+        {
+            Title = Title ?? string.Empty,
+            SetWidth = PixelWidth,
+            SetHeight = PixelHeight,
+        };
+
+        Control.Orphan();
+        Close();
+
+        _popOutWindow.Closed += () =>
+        {
+            PoppedOut = false;
+            OnFinalClose?.Invoke();
+        };
+
+        var panel = new PanelContainer();
+        panel.PanelOverride = new StyleBoxFlat(Color.FromHex("#25252A"));
+        panel.AddChild(Control);
+
+        _popOutWindow.AddChild(panel);
+        _popOutWindow.Show();
+
+        OnPopout?.Invoke();
     }
 }

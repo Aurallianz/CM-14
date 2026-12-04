@@ -1,0 +1,92 @@
+﻿<controls:TicketWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client._RMC14.Ticket.UI"
+    xmlns:userInterface="clr-namespace:Content.Client._RMC14.UserInterface"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    MinSize="1240 600"
+    Title="Ticket System">
+    <BoxContainer Orientation="Vertical" Name="Container" VerticalExpand="True">
+        <PanelContainer Name="NavBar" Access="Public">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#660000" BorderColor="#660000" BorderThickness="2" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Horizontal" MinHeight="10" HorizontalExpand="True">
+                <RichTextLabel Text=" " HorizontalExpand="True" />
+                <TextureButton Access="Public" Name="TotalPopout" StyleClasses="windowPopoutButton" SetWidth="38"
+                               SetHeight="38" Margin="5,0,5,0" />
+                <TextureButton Access="Public" Name="TotalClose" StyleClasses="windowCloseButton" SetWidth="25"
+                               SetHeight="25" Margin="5,0,5,0" />
+            </BoxContainer>
+        </PanelContainer>
+
+        <BoxContainer VerticalExpand="True">
+            <BoxContainer HorizontalExpand="True">
+                <PanelContainer Name="searchbox" Access="Public">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat BackgroundColor="#1f1f21" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" VerticalExpand="True"
+                                  MinWidth="300">
+                        <LineEdit Name="SearchBar" Access="Public" PlaceHolder="Search Tickets" />
+                        <ScrollContainer HScrollEnabled="False" VScrollEnabled="True"
+                                         HorizontalExpand="True" VerticalExpand="True">
+                            <BoxContainer Name="SearchTickets" Access="Public" Orientation="Vertical"
+                                          HorizontalExpand="True" VerticalExpand="True" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </PanelContainer>
+
+                <BoxContainer HorizontalExpand="True">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="True">
+                        <OutputPanel Name="TextOutput" VerticalExpand="true" Access="Public"/>
+                        <LineEdit Name="SendMessageBox" Access="Public" PlaceHolder="Type Message..." />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="False">
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True"
+                                      HorizontalAlignment="Center">
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="True"
+                                          VerticalAlignment="Center" Margin="40,0,40,0">
+                                <Button Access="Public" Name="a" MinWidth="200" StyleClasses="chatSelectorOptionButton">
+                                    <BoxContainer Orientation="Vertical">
+                                        <TextureRect TexturePath="/Textures/_RMC14/Interface/UI/bug1.png"
+                                                     TextureScale="0.15 0.15" HorizontalAlignment="Center" />
+                                        <RichTextLabel Text="[font size= 18][bold]Bug Report[/bold][/font]"
+                                                       HorizontalAlignment="Center" Margin="0,10,0,5" />
+                                        <RichTextLabel Text="For bugs that do not" HorizontalAlignment="Center" />
+                                        <RichTextLabel Text="directly impact the round" HorizontalAlignment="Center" />
+                                    </BoxContainer>
+                                </Button>
+                            </BoxContainer>
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="True"
+                                          VerticalAlignment="Center" Margin="40,0,40,0">
+                                <Button Access="Public" Name="b" MinWidth="200" StyleClasses="chatSelectorOptionButton">
+                                    <BoxContainer Orientation="Vertical">
+                                        <TextureRect TexturePath="/Textures/_RMC14/Interface/UI/admin1.png"
+                                                     TextureScale="0.15 0.15" HorizontalAlignment="Center" />
+                                        <RichTextLabel Text="[font size= 18][bold]Admin Help[/bold][/font]"
+                                                       HorizontalAlignment="Center" Margin="0,10,0,5" />
+                                        <RichTextLabel Text="For issues directly" HorizontalAlignment="Center" />
+                                        <RichTextLabel Text="impacting the round" HorizontalAlignment="Center" />
+                                    </BoxContainer>
+                                </Button>
+                            </BoxContainer>
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="True"
+                                          VerticalAlignment="Center" Margin="40,0,40,0">
+                                <Button Access="Public" Name="c" MinWidth="200" StyleClasses="chatSelectorOptionButton">
+                                    <BoxContainer Orientation="Vertical">
+                                        <TextureRect TexturePath="/Textures/_RMC14/Interface/UI/question1.png"
+                                                     TextureScale="0.15 0.15" HorizontalAlignment="Center" />
+                                        <RichTextLabel Text="[font size= 18][bold]Mentor Help[/bold][/font]"
+                                                       HorizontalAlignment="Center" Margin="0,10,0,5" />
+                                        <RichTextLabel Text="For non rules related" HorizontalAlignment="Center" />
+                                        <RichTextLabel Text="gameplay questions" HorizontalAlignment="Center" />
+                                    </BoxContainer>
+                                </Button>
+                            </BoxContainer>
+                        </BoxContainer>
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:TicketWindow>

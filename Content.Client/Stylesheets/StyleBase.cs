@@ -152,6 +152,9 @@ namespace Content.Client.Stylesheets
                 BackgroundColor = new Color(160, 160, 160).WithAlpha(0.35f), ContentMarginTopOverride = DefaultGrabberSize
             };
 
+            //RMC14
+            var texturePopoutButton = resCache.GetTexture("/Textures/_RMC14/Interface/UI/popout1.png");
+            //RMC14
 
             BaseRules = new[]
             {
@@ -243,6 +246,34 @@ namespace Content.Client.Stylesheets
                         new StyleProperty(ScrollBar.StylePropertyGrabber,
                             hScrollBarGrabberGrabbed),
                     }),
+                //RMC14
+                // Window close button base texture.
+                new StyleRule(
+                    new SelectorElement(typeof(TextureButton), new[] {DefaultWindow.StyleClassWindowPopoutButton}, null,
+                        null),
+                    new[]
+                    {
+                        new StyleProperty(TextureButton.StylePropertyTexture, texturePopoutButton),
+                        new StyleProperty(Control.StylePropertyModulateSelf, Color.FromHex("#4B596A")),
+                    }),
+                // Window close button hover.
+                new StyleRule(
+                    new SelectorElement(typeof(TextureButton), new[] {DefaultWindow.StyleClassWindowPopoutButton}, null,
+                        new[] {TextureButton.StylePseudoClassHover}),
+                    new[]
+                    {
+                        new StyleProperty(Control.StylePropertyModulateSelf, Color.FromHex("#7F7676")),
+                    }),
+                // Window close button pressed.
+                new StyleRule(
+                    new SelectorElement(typeof(TextureButton), new[] {DefaultWindow.StyleClassWindowPopoutButton}, null,
+                        new[] {TextureButton.StylePseudoClassPressed}),
+                    new[]
+                    {
+                        new StyleProperty(Control.StylePropertyModulateSelf, Color.FromHex("#753131")),
+                    }),
+
+                //RMC14
             };
         }
     }

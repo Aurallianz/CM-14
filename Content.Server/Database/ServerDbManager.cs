@@ -427,6 +427,14 @@ namespace Content.Server.Database
 
         Task<Guid?> TryPardonChatBan(int id, Guid? admin);
 
+        Task CreateTicket(Guid player, RMCTicket ticket);
+
+        Task CreateTicketMessage(Guid player, RMCTicketMessage ticketMessage);
+        Task<List<RMCTicket>> GetUnarchivedTickets();
+
+        Task<RMCTicket?> GetSpecificTicket(Guid id);
+
+
         #endregion
 
         #region DB Notifications
@@ -1363,6 +1371,31 @@ namespace Content.Server.Database
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.TryPardonChatBan(id, admin));
         }
+
+        public Task CreateTicket(Guid player, RMCTicket ticket)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.CreateTicket(player, ticket));
+        }
+
+        public Task CreateTicketMessage(Guid player, RMCTicketMessage ticketMessage)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.CreateTicketMessage(player, ticketMessage));
+        }
+
+        public Task<List<RMCTicket>> GetUnarchivedTickets()
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetUnarchivedTickets());
+        }
+
+        public Task<RMCTicket?> GetSpecificTicket(Guid id)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetSpecificTicket(id));
+        }
+
 
         // Wrapper functions to run DB commands from the thread pool.
         // This will avoid SynchronizationContext capturing and avoid running CPU work on the main thread.

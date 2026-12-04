@@ -1443,6 +1443,102 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("rmc_squad_preferences", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.RMCTicket", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("rmc_ticket_id");
+
+                    b.PrimitiveCollection<string>("AgentIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("agent_ids");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("description");
+
+                    b.PrimitiveCollection<string>("PlayerIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_ids");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("priority");
+
+                    b.Property<int>("Resolution")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("resolution");
+
+                    b.Property<DateTime?>("ResolvedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("resolved_at");
+
+                    b.Property<string>("Subject")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("subject");
+
+                    b.PrimitiveCollection<string>("Types")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("types");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("PK_rmc_ticket");
+
+                    b.ToTable("rmc_ticket", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.RMCTicketMessage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("rmc_ticket_message_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("message");
+
+                    b.Property<int>("MessageFor")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("message_for");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_id");
+
+                    b.Property<Guid>("TicketId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ticket_id");
+
+                    b.HasKey("Id")
+                        .HasName("PK_rmc_ticket_message");
+
+                    b.HasIndex("PlayerId")
+                        .HasDatabaseName("IX_rmc_ticket_message_player_id");
+
+                    b.HasIndex("TicketId")
+                        .HasDatabaseName("IX_rmc_ticket_message_ticket_id");
+
+                    b.ToTable("rmc_ticket_message", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.Rank", b =>
                 {
                     b.Property<int>("Id")
@@ -1869,6 +1965,44 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasName("PK_whitelist");
 
                     b.ToTable("whitelist", (string)null);
+                });
+
+            modelBuilder.Entity("PlayerRMCTicket", b =>
+                {
+                    b.Property<Guid>("PlayerTicketsId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_tickets_id");
+
+                    b.Property<int>("PlayersId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("players_id");
+
+                    b.HasKey("PlayerTicketsId", "PlayersId")
+                        .HasName("PK_player_rmc_ticket");
+
+                    b.HasIndex("PlayersId")
+                        .HasDatabaseName("IX_player_rmc_ticket_players_id");
+
+                    b.ToTable("player_rmc_ticket", (string)null);
+                });
+
+            modelBuilder.Entity("PlayerRMCTicket1", b =>
+                {
+                    b.Property<Guid>("AgentTicketsId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("agent_tickets_id");
+
+                    b.Property<int>("AgentsId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("agents_id");
+
+                    b.HasKey("AgentTicketsId", "AgentsId")
+                        .HasName("PK_player_rmc_ticket1");
+
+                    b.HasIndex("AgentsId")
+                        .HasDatabaseName("IX_player_rmc_ticket1_agents_id");
+
+                    b.ToTable("player_rmc_ticket1", (string)null);
                 });
 
             modelBuilder.Entity("PlayerRound", b =>
@@ -2534,6 +2668,28 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Profile");
                 });
 
+            modelBuilder.Entity("Content.Server.Database.RMCTicketMessage", b =>
+                {
+                    b.HasOne("Content.Server.Database.Player", "Player")
+                        .WithMany("TicketMessages")
+                        .HasForeignKey("PlayerId")
+                        .HasPrincipalKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_rmc_ticket_message_player_player_id");
+
+                    b.HasOne("Content.Server.Database.RMCTicket", "Ticket")
+                        .WithMany("Messages")
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_rmc_ticket_message_rmc_ticket_ticket_id");
+
+                    b.Navigation("Player");
+
+                    b.Navigation("Ticket");
+                });
+
             modelBuilder.Entity("Content.Server.Database.Rank", b =>
                 {
                     b.HasOne("Content.Server.Database.Profile", "Profile")
@@ -2740,6 +2896,40 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Profile");
                 });
 
+            modelBuilder.Entity("PlayerRMCTicket", b =>
+                {
+                    b.HasOne("Content.Server.Database.RMCTicket", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerTicketsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_player_rmc_ticket_rmc_ticket_player_tickets_id");
+
+                    b.HasOne("Content.Server.Database.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_player_rmc_ticket_player_players_id");
+                });
+
+            modelBuilder.Entity("PlayerRMCTicket1", b =>
+                {
+                    b.HasOne("Content.Server.Database.RMCTicket", null)
+                        .WithMany()
+                        .HasForeignKey("AgentTicketsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_player_rmc_ticket1_rmc_ticket_agent_tickets_id");
+
+                    b.HasOne("Content.Server.Database.Player", null)
+                        .WithMany()
+                        .HasForeignKey("AgentsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_player_rmc_ticket1_player_agents_id");
+                });
+
             modelBuilder.Entity("PlayerRound", b =>
                 {
                     b.HasOne("Content.Server.Database.Player", null)
@@ -2845,6 +3035,8 @@ namespace Content.Server.Database.Migrations.Sqlite
 
                     b.Navigation("Stats")
                         .IsRequired();
+
+                    b.Navigation("TicketMessages");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Preference", b =>
@@ -2899,6 +3091,11 @@ namespace Content.Server.Database.Migrations.Sqlite
             modelBuilder.Entity("Content.Server.Database.RMCPatronTier", b =>
                 {
                     b.Navigation("Patrons");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.RMCTicket", b =>
+                {
+                    b.Navigation("Messages");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Round", b =>

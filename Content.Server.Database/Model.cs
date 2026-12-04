@@ -9,6 +9,7 @@ using System.Net;
 using System.Text.Json;
 using Content.Shared.Database;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using NpgsqlTypes;
 
 namespace Content.Server.Database
@@ -63,6 +64,8 @@ namespace Content.Server.Database
         public DbSet<RMCPlayerStats> RMCPlayerStats { get; set; } = default!;
         public DbSet<RMCPlayerActionOrder> RMCPlayerActionOrder { get; set; } = default!;
         public DbSet<RMCChatBans> RMCPlayerChatBans { get; set; } = default!;
+        public DbSet<RMCTicket> RMCTickets { get; set; } = default!;
+        public DbSet<RMCTicketMessage> RMCTicketMessages { get; set; } = default!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -541,6 +544,30 @@ namespace Content.Server.Database
                 .OwnsOne(b => b.HWId)
                 .Property(h => h.Type)
                 .HasDefaultValue(HwidType.Legacy);
+
+            modelBuilder.Entity<RMCTicket>(entity =>
+                {
+                    entity.HasMany(e => e.Players)
+                        .WithMany(e => e.PlayerTickets);
+
+                    entity.HasMany(e => e.Agents)
+                        .WithMany(e => e.AgentTickets);
+                }
+            );
+
+            modelBuilder.Entity<RMCTicketMessage>(entity =>
+                {
+                    entity.HasOne(e => e.Player)
+                        .WithMany(e => e.TicketMessages)
+                        .HasForeignKey(e => e.PlayerId)
+                        .HasPrincipalKey(p => p.UserId)
+                        .OnDelete(DeleteBehavior.Cascade);
+                    entity.HasOne(e => e.Ticket)
+                        .WithMany(e => e.Messages)
+                        .HasForeignKey(e => e.TicketId)
+                        .OnDelete(DeleteBehavior.Cascade);
+                }
+            );
         }
 
         public virtual IQueryable<AdminLog> SearchLogs(IQueryable<AdminLog> query, string searchText)
@@ -799,6 +826,10 @@ namespace Content.Server.Database
         public List<RMCChatBans> AdminChatBansCreated { get; set; } = default!;
         public List<RMCChatBans> AdminChatBansLastEdited { get; set; } = default!;
         public List<RMCChatBans> AdminChatBansPardoned { get; set; } = default!;
+        public List<RMCTicket> PlayerTickets { get; set; } = default!;
+        public List<RMCTicket> AgentTickets { get; set; } = default!;
+
+        public List<RMCTicketMessage> TicketMessages { get; set; } = default!;
     }
 
     [Table("whitelist")]

@@ -1,0 +1,14 @@
+﻿<controls:TicketTypeButton
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client._RMC14.Ticket.UI">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" Visible="True" VerticalAlignment="Center" Margin="40,0,40,0">
+        <Button Access="Public" Name="Button" MinWidth="200" StyleClasses="chatSelectorOptionButton">
+            <BoxContainer Orientation="Vertical">
+                <TextureRect Name="icon" Access="Public" TexturePath="/Textures/_RMC14/Interface/UI/bug1.png" TextureScale="0.15 0.15" HorizontalAlignment="Center"/>
+                <RichTextLabel Name="TitleText" Access="Public" Text="[font size= 18][bold]Bug Report[/bold][/font]" HorizontalAlignment="Center" Margin="0,10,0,5"/>
+                <RichTextLabel Name="Line1" Access="Public" Text="For bugs that do not" HorizontalAlignment="Center"/>
+                <RichTextLabel Name="Line2" Access="Public" Text="directly impact the round" HorizontalAlignment="Center"/>
+            </BoxContainer>
+        </Button>
+    </BoxContainer>
+</controls:TicketTypeButton>

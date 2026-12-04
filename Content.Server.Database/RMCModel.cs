@@ -297,3 +297,60 @@ public sealed class RMCChatBans
     public Player? LastEditedBy { get; set; }
     public DateTime? LastEditedAt { get; set; }
 }
+
+[Table("rmc_ticket")]
+public sealed class RMCTicket
+{
+    [Key]
+    public Guid Id { get; set; }
+
+    public string? Subject { get; set; }
+
+    public string? Description { get; set; }
+
+    public List<TicketType> Types { get; set; } = default!;
+
+    public TicketPriority Priority { get; set; }
+
+    public TicketResolution Resolution { get; set; }
+
+    public DateTime CreatedAt { get; set; }
+
+    public DateTime UpdatedAt { get; set; }
+
+    public DateTime? ResolvedAt { get; set; }
+
+    public List<Guid> PlayerIds { get; set; } = default!;
+
+    public List<Player> Players { get; set; } = default!;
+
+    public List<Guid> AgentIds { get; set; } = default!;
+
+    public List<Player> Agents { get; set; } = default!;
+
+    public List<RMCTicketMessage> Messages { get; set; } = default!;
+}
+
+[Table("rmc_ticket_message")]
+[Index(nameof(TicketId)), Index(nameof(PlayerId))]
+public sealed class RMCTicketMessage
+{
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public int Id { get; set; }
+
+    [ForeignKey("Player")]
+    public Guid PlayerId { get; set; }
+    public Player Player { get; set; } = default!;
+
+    [ForeignKey("Ticket")]
+    public Guid TicketId { get; set; } = default!;
+    public RMCTicket Ticket { get; set; } = default!;
+
+    public DateTime CreatedAt { get; set; }
+
+    public TicketMessageFor MessageFor { get; set; }
+
+    public string Message { get; set; } = default!;
+}
+

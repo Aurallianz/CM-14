@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server._RMC14.LinkAccount;
+using Content.Server.Access;
 using Content.Shared._RMC14.Marines.Roles.Ranks;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -2383,6 +2384,36 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             ban.UnbannedAt = DateTimeOffset.UtcNow.UtcDateTime;
             await db.DbContext.SaveChangesAsync();
             return ban.PlayerId;
+        }
+
+        public async Task CreateTicket(Guid player, RMCTicket ticket)
+        {
+            await using var db = await GetDb();
+            db.DbContext.RMCTickets.Add(ticket);
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        public async Task CreateTicketMessage(Guid player, RMCTicketMessage ticketMessage)
+        {
+            await using var db = await GetDb();
+            db.DbContext.RMCTicketMessages.Add(ticketMessage);
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        public async Task<List<RMCTicket>> GetUnarchivedTickets()
+        {
+            await using var db = await GetDb();
+            return await db.DbContext.RMCTickets
+                .Where(e => e.Resolution != TicketResolution.Archived)
+                .OrderByDescending(e => e.Id)
+                .ToListAsync();
+        }
+
+        public async Task<RMCTicket?> GetSpecificTicket(Guid id)
+        {
+            await using var db = await GetDb();
+            return await db.DbContext.RMCTickets
+                .FirstOrDefaultAsync(e => e.Id == id);
         }
 
         #endregion
